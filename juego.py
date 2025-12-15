@@ -1,0 +1,40 @@
+import pygame
+import sys
+
+pygame.init()
+
+ANCHO, ALTO = 800, 600
+pantalla = pygame.display.set_mode((ANCHO, ALTO))
+pygame.display.set_caption("Mi primer juego")
+
+# Fondo gris claro
+FONDO = (180, 180, 180)
+
+# Cargar y escalar imagen
+personaje_img = pygame.image.load("assets/imagenes/personaje.png")
+print(personaje_img)  # Verifica que se carga
+personaje_img = pygame.transform.scale(personaje_img, (80, 80))  # Escalado
+personaje_rect = personaje_img.get_rect()
+personaje_rect.topleft = (100, 100)
+velocidad = 2
+
+while True:
+    for evento in pygame.event.get():
+        if evento.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit()
+
+    teclas = pygame.key.get_pressed()
+    if teclas[pygame.K_LEFT] and personaje_rect.left > 0:
+        personaje_rect.x -= velocidad
+    if teclas[pygame.K_RIGHT] and personaje_rect.right < ANCHO:
+        personaje_rect.x += velocidad
+    if teclas[pygame.K_UP] and personaje_rect.top > 0:
+        personaje_rect.y -= velocidad
+    if teclas[pygame.K_DOWN] and personaje_rect.bottom < ALTO:
+        personaje_rect.y += velocidad
+
+
+    pantalla.fill(FONDO)
+    pantalla.blit(personaje_img, personaje_rect)
+    pygame.display.flip()
