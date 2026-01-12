@@ -21,7 +21,7 @@ velocidad = 2
 #Enemigos
 
 enemigo_img = pygame.image.load("assets/imagenes/Orc.png")
-enemigo_img = pygame.transform.scale(enemigo_img, (100,100))
+enemigo_img = pygame.transform.scale(enemigo_img, (80,80))
 enemigo_rect = enemigo_img.get_rect()
 enemigo_rect.topleft = (400,500)
 enemigo_vel = 2
