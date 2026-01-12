@@ -39,15 +39,17 @@ while True:
             pygame.quit()
             sys.exit()
 
-    teclas = pygame.key.get_pressed()
-    if teclas[pygame.K_LEFT] and personaje_rect.left > 0:
-        personaje_rect.x -= velocidad
-    if teclas[pygame.K_RIGHT] and personaje_rect.right < ANCHO:
-        personaje_rect.x += velocidad
-    if teclas[pygame.K_UP] and personaje_rect.top > 0:
-        personaje_rect.y -= velocidad
-    if teclas[pygame.K_DOWN] and personaje_rect.bottom < ALTO:
-        personaje_rect.y += velocidad
+    if estado == "jugando":        
+
+        teclas = pygame.key.get_pressed()
+        if teclas[pygame.K_LEFT] and personaje_rect.left > 0:
+            personaje_rect.x -= velocidad
+        if teclas[pygame.K_RIGHT] and personaje_rect.right < ANCHO:
+            personaje_rect.x += velocidad
+        if teclas[pygame.K_UP] and personaje_rect.top > 0:
+            personaje_rect.y -= velocidad
+        if teclas[pygame.K_DOWN] and personaje_rect.bottom < ALTO:
+            personaje_rect.y += velocidad
 
 
     pantalla.fill(FONDO)
