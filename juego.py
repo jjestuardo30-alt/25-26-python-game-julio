@@ -18,6 +18,21 @@ personaje_rect = personaje_img.get_rect()
 personaje_rect.topleft = (100, 100)
 velocidad = 2
 
+#Enemigos
+
+enemigo_img = pygame.image.load("assets/imagenes/Orc.png")
+enemigo_img = pygame.transform.scale(enemigo_img, (80,80))
+enemigo_rect = enemigo_img.get_rect()
+enemigo_rect.topleft = (400,500)
+enemigo_vel = 2
+
+#Meta(Bandera)
+
+meta_img = pygame.image.load("assets/imagenes/flag animation.png")
+meta_img = pygame.transform.scale(meta_img, (60,80))
+meta_rect = meta_img.get_rect()
+meta_rect.topleft = (700,500)
+
 while True:
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
@@ -37,4 +52,7 @@ while True:
 
     pantalla.fill(FONDO)
     pantalla.blit(personaje_img, personaje_rect)
+    
+
+
     pygame.display.flip()
