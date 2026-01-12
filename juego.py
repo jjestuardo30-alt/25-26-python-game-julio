@@ -52,7 +52,10 @@ while True:
 
     pantalla.fill(FONDO)
     pantalla.blit(personaje_img, personaje_rect)
-    
+    pantalla.blit(enemigo_img, enemigo_rect)
+
+    pantalla.blit(meta_img, meta_rect)
+
 
 
     pygame.display.flip()
