@@ -8,7 +8,14 @@ pantalla = pygame.display.set_mode((ANCHO, ALTO))
 pygame.display.set_caption("Mi primer juego")
 
 # Fondo gris claro
-FONDO = (180, 180, 180)
+FONDO_COLOR = (180, 180, 180)
+try:
+    fondo_img = pygame.image.load("assets\imagenes\Castillo.png")
+    fondo_img = pygame.transform.scale(fondo_img, (ANCHO, ALTO))
+    USAR_FONDO_IMAGEN = True
+except:
+    USAR_FONDO_IMAGEN = False    
+
 
 # Cargar y escalar imagen
 personaje_img = pygame.image.load("assets/imagenes/personaje.png")
@@ -125,7 +132,11 @@ while True:
 
    
    #DIBUJADO
-    pantalla.fill(FONDO)
+    
+    if USAR_FONDO_IMAGEN:
+        pantalla.blit(fondo_img, (0, 0))
+    else:
+        pantalla.fill(FONDO_COLOR) 
 
     #Dibujar plataformas
 
@@ -133,6 +144,7 @@ while True:
         pantalla.blit(plataforma_surface, plataformas_rect)
 
     #Dibujar trampas
+   
 
     for trampa_rect in trampas:
         pantalla.blit(trampa_surface, trampa_rect)    
