@@ -100,6 +100,13 @@ while True:
                 enemigo_rect.y -= enemigo_vel
             else:
                 enemigo_rect.y += enemigo_vel
+        
+        #Colision con plataforma
+
+        for plataforma in plataformas:
+            if personaje_rect.colliderect(plataforma):
+                if personaje_rect.bottom > plataforma.top:
+                    personaje_rect.bottom = plataforma.top
             
 
 
