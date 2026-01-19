@@ -2,6 +2,7 @@ import pygame
 import sys
 
 pygame.init()
+pygame.mixer.init()  # Inicializar sistema de sonido
 
 ANCHO, ALTO = 800, 600
 pantalla = pygame.display.set_mode((ANCHO, ALTO))
@@ -14,7 +15,18 @@ try:
     fondo_img = pygame.transform.scale(fondo_img, (ANCHO, ALTO))
     USAR_FONDO_IMAGEN = True
 except:
-    USAR_FONDO_IMAGEN = False    
+    USAR_FONDO_IMAGEN = False  
+
+# Sonidos
+pygame.mixer.music.load("assets/sonidos/Fondo.wav")
+pygame.mixer.music.set_volume(0.4)
+pygame.mixer.music.play(-1)
+
+sonido_pasos = pygame.mixer.Sound("assets/sonidos/footsteps.wav")
+sonido_orco = pygame.mixer.Sound("assets/sonidos/orc.wav")
+sonido_victoria = pygame.mixer.Sound("assets/sonidos/victory.wav")
+sonido_muerte = pygame.mixer.Sound("assets/sonidos/gameover.wav")
+
 
 
 # Cargar y escalar imagen
@@ -90,20 +102,30 @@ while True:
 
     if estado == "jugando":
                
-         #movimiento del personaje o jugador
+        #movimiento del personaje o jugador
         teclas = pygame.key.get_pressed()
         moviendo = False
 
         if teclas[pygame.K_LEFT] and personaje_rect.left > 0:
             personaje_rect.x -= velocidad
+            moviendo = True
         if teclas[pygame.K_RIGHT] and personaje_rect.right < ANCHO:
             personaje_rect.x += velocidad
+            moviendo = True
         if teclas[pygame.K_UP] and personaje_rect.top > 0:
             personaje_rect.y -= velocidad
+            moviendo = True
         if teclas[pygame.K_DOWN] and personaje_rect.bottom < ALTO:
             personaje_rect.y += velocidad
+            moviendo = True
 
-    #Animacion del personaje   
+        # Sonido de pasos
+        if moviendo:
+            if not pygame.mixer.Channel(1).get_busy():
+                pygame.mixer.Channel(1).play(sonido_pasos)
+    
+
+        #Animacion del personaje   
 
         if moviendo:
             personaje_img = pygame.transform.rotate(personaje_base, 5)
@@ -135,6 +157,9 @@ while True:
 
         if orco_moviendo:
             enemigo_img = frames_orco_walk[frame_orco]
+            if not pygame.mixer.Channel(2).get_busy():
+                pygame.mixer.Channel(2).play(sonido_orco)
+
         else:
             enemigo_img = frames_orco_idle[frame_orco]
         
@@ -159,11 +184,14 @@ while True:
         for trampa in trampas:
             if personaje_rect.colliderect(trampa):
                 estado = "gameover"
+                sonido_muerte.play()
+
 
         #COlision con meta (Victoria)
 
         if personaje_rect.colliderect(meta_rect):
-            estado = "Victoria"        
+            estado = "Victoria"
+            sonido_victoria.play()        
 
         print("Tamaño personaje:", personaje_img.get_size())
         print("Posición personaje:", personaje_rect.x, personaje_rect.y)       
