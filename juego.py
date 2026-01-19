@@ -23,7 +23,7 @@ velocidad = 2
 enemigo_img = pygame.image.load("assets/imagenes/Orc.png")
 enemigo_img = pygame.transform.scale(enemigo_img, (80,80))
 enemigo_rect = enemigo_img.get_rect()
-enemigo_rect.topleft = (400,500)
+enemigo_rect.topleft = (700,50)
 enemigo_vel = 2
 
 #Meta(Bandera)
@@ -32,6 +32,8 @@ meta_img = pygame.image.load("assets/imagenes/flag animation.png")
 meta_img = pygame.transform.scale(meta_img, (60,80))
 meta_rect = meta_img.get_rect()
 meta_rect.topleft = (700,500)
+
+estado = "jugando"
 
 while True:
     for evento in pygame.event.get():
@@ -51,10 +53,45 @@ while True:
         if teclas[pygame.K_DOWN] and personaje_rect.bottom < ALTO:
             personaje_rect.y += velocidad
 
+        # Enemigo Atacando
+
+        if enemigo_rect.x < personaje_rect.x:
+            enemigo_rect.x += enemigo_vel
+        elif enemigo_rect.x > personaje_rect.x:
+            enemigo_rect.x -= enemigo_vel
+
+        if enemigo_rect.y < personaje_rect.y:
+            enemigo_rect.y += enemigo_vel
+        elif enemigo_rect.y > personaje_rect.y:
+            enemigo_rect.y -= enemigo_vel     
+
+        # 🔥 Evitar que el enemigo se meta encima del jugador
+        if enemigo_rect.colliderect(personaje_rect):
+            # Separación en eje X
+            if enemigo_rect.x < personaje_rect.x:
+                enemigo_rect.x -= enemigo_vel
+            else:
+                enemigo_rect.x += enemigo_vel
+
+            # Separación en eje Y
+            if enemigo_rect.y < personaje_rect.y:
+                enemigo_rect.y -= enemigo_vel
+            else:
+                enemigo_rect.y += enemigo_vel
+            
+
+
+        print("Tamaño personaje:", personaje_img.get_size())
+        print("Posición personaje:", personaje_rect.x, personaje_rect.y)       
+
 
     pantalla.fill(FONDO)
+
+
     pantalla.blit(personaje_img, personaje_rect)
+
     pantalla.blit(enemigo_img, enemigo_rect)
+    
 
     pantalla.blit(meta_img, meta_rect)
 
