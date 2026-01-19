@@ -82,6 +82,14 @@ plataformas = [
     plataforma_surface.get_rect(topleft =(450, 300)),
     plataforma_surface.get_rect(topleft =(250, 200)),
 
+    # Nuevas plataformas a lo largo del nivel
+    plataforma_surface.get_rect(topleft=(700, 350)),
+    plataforma_surface.get_rect(topleft=(1000, 300)),
+    plataforma_surface.get_rect(topleft=(1300, 250)),
+    plataforma_surface.get_rect(topleft=(1600, 350)),
+    plataforma_surface.get_rect(topleft=(1850, 300)),
+
+
 ]
 
 #TRAMPAS PROVISIONALES
@@ -92,6 +100,18 @@ trampa_surface.fill((255, 0, 0))
 trampas = [
     trampa_surface.get_rect(topleft =(300, 550)),
     trampa_surface.get_rect(topleft =(50, 350)),
+
+    # Nuevas trampas a lo largo del nivel
+    trampa_surface.get_rect(topleft=(800, 550)),
+    trampa_surface.get_rect(topleft=(1200, 550)),
+    trampa_surface.get_rect(topleft=(1500, 550)),
+    trampa_surface.get_rect(topleft=(1750, 550)),
+
+    # Trampas sobre plataformas
+    trampa_surface.get_rect(topleft=(750, 310)),   # sobre plataforma x=700
+    trampa_surface.get_rect(topleft=(1050, 260)),  # sobre plataforma x=1000
+
+
 ]
 
 estado = "jugando"
