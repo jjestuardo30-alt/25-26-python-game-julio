@@ -123,11 +123,25 @@ cam_x = 0 #Camara horizontal
 
 fuente = pygame.font.SysFont("Arial", 60)
 
+# Botón de reinicio
+boton_reinicio = pygame.Rect(ANCHO//2 - 100, ALTO//2 + 20, 200, 50)
+
+
 while True:
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
             pygame.quit()
             sys.exit()
+        # Detectar clic en el botón de reinicio
+        if evento.type == pygame.MOUSEBUTTONDOWN:
+            if estado in ("victoria", "gameover"):
+                if boton_reinicio.collidepoint(evento.pos):
+                    # Reiniciar juego
+                    personaje_rect.topleft = (100, 100)
+                    enemigo_rect.topleft = (700, 50)
+                    estado = "jugando"
+                    cam_x = 0
+    
 
     if estado == "jugando":
                
@@ -267,6 +281,12 @@ while True:
     if estado == "gameover":
         texto = fuente.render("GAME OVER", True, (255, 0, 0))
         pantalla.blit(texto, (ANCHO//2 - 180, ALTO//2 - 50))
+    
+    #Dibujar boton de reinicio 
+    if estado in ("victoria", "gameover"):
+        pygame.draw.rect(pantalla, (50, 50, 50), boton_reinicio)
+        texto_btn = pygame.font.SysFont("Arial", 40).render("REINICIAR", True, (255, 255, 255))
+        pantalla.blit(texto_btn, (boton_reinicio.x + 20, boton_reinicio.y + 5))
 
 
 
