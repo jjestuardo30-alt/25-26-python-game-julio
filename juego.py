@@ -58,6 +58,8 @@ enemigo_img = frames_orco_idle[0]
 enemigo_rect = enemigo_img.get_rect()
 enemigo_rect.topleft = (700, 50)
 
+vel_orco = 1.5  # Velocidad constante del orco
+
 
 
 #Meta(Bandera)
@@ -133,9 +135,14 @@ while True:
             personaje_img = personaje_base        
 
 
-        # Movimiento suave del enemigo hacia el jugador
-        enemigo_rect.x += int((personaje_rect.x - enemigo_rect.x) * 0.02)
-        enemigo_rect.y += int((personaje_rect.y - enemigo_rect.y) * 0.02)  
+        # Movimiento del orco con velocidad constante
+        dx = personaje_rect.x - enemigo_rect.x
+        dy = personaje_rect.y - enemigo_rect.y
+        dist = max(1, (dx**2 + dy**2) ** 0.5)
+
+        enemigo_rect.x += int(vel_orco * dx / dist)
+        enemigo_rect.y += int(vel_orco * dy / dist)
+  
 
         # Separación suave si colisionan
         if enemigo_rect.colliderect(personaje_rect):
@@ -144,11 +151,8 @@ while True:
             enemigo_rect.x -= int(dx * 0.1)
             enemigo_rect.y -= int(dy * 0.1) 
 
-        #Animacion del orco (idle vs Walk)
-
-        dx = abs(personaje_rect.x - enemigo_rect.x)
-        dy = abs(personaje_rect.y - enemigo_rect.y)
-        orco_moviendo = dx > 2 or dy > 2
+        # Animación del orco
+        orco_moviendo = abs(dx) > 1 or abs(dy) > 1
 
         contador_orco += 1
         if contador_orco >= 8:
@@ -159,9 +163,11 @@ while True:
             enemigo_img = frames_orco_walk[frame_orco]
             if not pygame.mixer.Channel(2).get_busy():
                 pygame.mixer.Channel(2).play(sonido_orco)
-
         else:
             enemigo_img = frames_orco_idle[frame_orco]
+
+
+               
         
         #Animacion de la bandera
         meta_tick += 1
