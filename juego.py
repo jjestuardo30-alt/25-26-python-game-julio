@@ -115,6 +115,11 @@ while True:
             if personaje_rect.colliderect(trampa):
                 estado = "gameover"
 
+        #COlision con meta (Victoria)
+
+        if personaje_rect.colliderect(meta_rect):
+            estado = "Victoria"        
+
         print("Tamaño personaje:", personaje_img.get_size())
         print("Posición personaje:", personaje_rect.x, personaje_rect.y)       
 
