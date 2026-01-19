@@ -33,6 +33,18 @@ meta_img = pygame.transform.scale(meta_img, (80,80))
 meta_rect = meta_img.get_rect()
 meta_rect.topleft = (700,500)
 
+#PLATAFORMAS / provisionales
+
+plataforma_surface = pygame.Surface((200, 40))
+plataforma_surface.fill((100, 100, 100))
+
+plataformas = [
+    plataforma_surface.get_rect(topleft =(150, 400)),
+    plataforma_surface.get_rect(topleft =(450, 300)),
+    plataforma_surface.get_rect(topleft =(250, 200)),
+
+]
+
 estado = "jugando"
 
 while True:
@@ -42,7 +54,7 @@ while True:
             sys.exit()
 
     if estado == "jugando":        
-
+         #movimiento del personaje o jugador
         teclas = pygame.key.get_pressed()
         if teclas[pygame.K_LEFT] and personaje_rect.left > 0:
             personaje_rect.x -= velocidad
@@ -84,7 +96,8 @@ while True:
         print("Tamaño personaje:", personaje_img.get_size())
         print("Posición personaje:", personaje_rect.x, personaje_rect.y)       
 
-
+   
+   #DIBUJADO
     pantalla.fill(FONDO)
 
 
