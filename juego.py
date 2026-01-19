@@ -108,7 +108,12 @@ while True:
                 if personaje_rect.bottom > plataforma.top:
                     personaje_rect.bottom = plataforma.top
             
+        
+        #Colision con trampas (muerte)
 
+        for trampa in trampas:
+            if personaje_rect.colliderect(trampa):
+                estado = "gameover"
 
         print("Tamaño personaje:", personaje_img.get_size())
         print("Posición personaje:", personaje_rect.x, personaje_rect.y)       
