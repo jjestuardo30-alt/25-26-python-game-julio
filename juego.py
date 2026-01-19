@@ -116,6 +116,29 @@ while True:
             dy = personaje_rect.centery - enemigo_rect.centery
             enemigo_rect.x -= int(dx * 0.1)
             enemigo_rect.y -= int(dy * 0.1) 
+
+        #Animacion del orco (idle vs Walk)
+
+        dx = abs(personaje_rect.x - enemigo_rect.x)
+        dy = abs(personaje_rect.y - enemigo_rect.y)
+        orco_moviendo = dx > 2 or dy > 2
+
+        contador_orco += 1
+        if contador_orco >= 8:
+            frame_orco = (frame_orco + 1) % 7
+            contador_orco = 0
+
+        if orco_moviendo:
+            enemigo_img = frames_orco_walk[frame_orco]
+        else:
+            enemigo_img = frames_orco_idle[frame_orco]
+        
+        #Animacion de la bandera
+        meta_tick += 1
+        if meta_tick >= 30:
+            meta_tick = 0
+        meta_img = pygame.transform.rotate(meta_img_base, meta_tick % 5 - 2)
+
         
         
         #Colision con plataforma
