@@ -18,9 +18,9 @@ except:
 
 
 # Cargar y escalar imagen
-personaje_img = pygame.image.load("assets/imagenes/personaje.png")
+personaje_base = pygame.image.load("assets/imagenes/personaje.png")
 print(personaje_img)  # Verifica que se carga
-personaje_img = pygame.transform.scale(personaje_img, (80, 80))  # Escalado
+personaje_base = pygame.transform.scale(personaje_img, (80, 80))  # Escalado
 personaje_rect = personaje_img.get_rect()
 personaje_rect.topleft = (100, 100)
 velocidad = 2
