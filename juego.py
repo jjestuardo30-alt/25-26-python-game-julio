@@ -45,6 +45,16 @@ plataformas = [
 
 ]
 
+#TRAMPAS PROVISIONALES
+
+trampa_surface = pygame.Surface((200, 40))
+trampa_surface.fill((255, 0, 0))
+
+trampas = [
+    trampa_surface.get_rect(topleft =(300, 550)),
+    trampa_surface.get_rect(topleft =(50, 350)),
+]
+
 estado = "jugando"
 
 while True:
