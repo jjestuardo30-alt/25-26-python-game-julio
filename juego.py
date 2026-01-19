@@ -96,6 +96,14 @@ trampas = [
 
 estado = "jugando"
 
+##IMPLENTADO##
+
+cam_x = 0 #Camara horizontal
+
+#Fuente para textos
+
+fuente = pygame.font.SysFont("Arial", 60)
+
 while True:
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
