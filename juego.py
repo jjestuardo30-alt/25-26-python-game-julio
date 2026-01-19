@@ -10,7 +10,7 @@ pygame.display.set_caption("Mi primer juego")
 # Fondo 
 FONDO_COLOR = (180, 180, 180)
 try:
-    fondo_img = pygame.image.load("assets\imagenes\Castillo.png")
+    fondo_img = pygame.image.load("assets\\imagenes\\Castillo.png")
     fondo_img = pygame.transform.scale(fondo_img, (ANCHO, ALTO))
     USAR_FONDO_IMAGEN = True
 except:
@@ -19,9 +19,10 @@ except:
 
 # Cargar y escalar imagen
 personaje_base = pygame.image.load("assets/imagenes/personaje.png")
-print(personaje_img)  # Verifica que se carga
-personaje_base = pygame.transform.scale(personaje_img, (80, 80))  # Escalado
-personaje_rect = personaje_img.get_rect()
+print(personaje_base)  # Verifica que se carga
+personaje_base = pygame.transform.scale(personaje_base, (80, 80))  # Escalado
+personaje_img = personaje_base
+personaje_rect = personaje_base.get_rect()
 personaje_rect.topleft = (100, 100)
 velocidad = 2
 
@@ -43,14 +44,16 @@ frame_orco = 0
 contador_orco = 0
 enemigo_img = frames_orco_idle[0]
 enemigo_rect = enemigo_img.get_rect()
-enemigo_rect-topleft = (700, 50)
+enemigo_rect.topleft = (700, 50)
 
 
 
 #Meta(Bandera)
 
 meta_img_base = pygame.image.load("assets/imagenes/flag animation.png")
-meta_img_base = pygame.transform.scale(meta_img, (80,80))
+meta_img_base = pygame.transform.scale(meta_img_base, (80,80))
+
+meta_img = meta_img_base
 meta_rect = meta_img.get_rect()
 meta_rect.topleft = (700,500)
 meta_tick = 0
@@ -89,6 +92,8 @@ while True:
                
          #movimiento del personaje o jugador
         teclas = pygame.key.get_pressed()
+        moviendo = False
+
         if teclas[pygame.K_LEFT] and personaje_rect.left > 0:
             personaje_rect.x -= velocidad
         if teclas[pygame.K_RIGHT] and personaje_rect.right < ANCHO:
