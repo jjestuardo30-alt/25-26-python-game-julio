@@ -70,7 +70,8 @@ while True:
             pygame.quit()
             sys.exit()
 
-    if estado == "jugando":        
+    if estado == "jugando":
+               
          #movimiento del personaje o jugador
         teclas = pygame.key.get_pressed()
         if teclas[pygame.K_LEFT] and personaje_rect.left > 0:
@@ -82,7 +83,21 @@ while True:
         if teclas[pygame.K_DOWN] and personaje_rect.bottom < ALTO:
             personaje_rect.y += velocidad
 
-        # Enemigo Atacando
+    #Animacion del personaje   
+
+        if moviendo and len(frames_camina) > 1:
+            animando = True
+        else:
+            animando = False
+            personaje_img = personaje_idle
+
+        if animando:
+            contador_anim += 1
+            if contador_anim >= 10:
+                frame_actual = (frame_actual + 1) % len(frames_camina)
+                contador_anim = 0   
+        personaje_img = frames_camina[frame_actual]    
+
 
         # Movimiento suave del enemigo hacia el jugador
         enemigo_rect.x += int((personaje_rect.x - enemigo_rect.x) * 0.02)
