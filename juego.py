@@ -100,18 +100,10 @@ while True:
 
     #Animacion del personaje   
 
-        if moviendo and len(frames_camina) > 1:
-            animando = True
+        if moviendo:
+            personaje_img = pygame.transform.rotate(personaje_base, 5)
         else:
-            animando = False
-            personaje_img = personaje_idle
-
-        if animando:
-            contador_anim += 1
-            if contador_anim >= 10:
-                frame_actual = (frame_actual + 1) % len(frames_camina)
-                contador_anim = 0   
-        personaje_img = frames_camina[frame_actual]    
+            personaje_img = personaje_base        
 
 
         # Movimiento suave del enemigo hacia el jugador
