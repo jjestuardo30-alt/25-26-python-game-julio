@@ -115,10 +115,10 @@ while True:
         teclas = pygame.key.get_pressed()
         moviendo = False
 
-        if teclas[pygame.K_LEFT] and personaje_rect.left > 0:
+        if teclas[pygame.K_LEFT]:
             personaje_rect.x -= velocidad
             moviendo = True
-        if teclas[pygame.K_RIGHT] and personaje_rect.right < ANCHO:
+        if teclas[pygame.K_RIGHT]:
             personaje_rect.x += velocidad
             moviendo = True
         if teclas[pygame.K_UP] and personaje_rect.top > 0:
