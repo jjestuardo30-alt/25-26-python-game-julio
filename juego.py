@@ -7,7 +7,7 @@ ANCHO, ALTO = 800, 600
 pantalla = pygame.display.set_mode((ANCHO, ALTO))
 pygame.display.set_caption("Mi primer juego")
 
-# Fondo gris claro
+# Fondo 
 FONDO_COLOR = (180, 180, 180)
 try:
     fondo_img = pygame.image.load("assets\imagenes\Castillo.png")
