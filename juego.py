@@ -29,7 +29,7 @@ enemigo_vel = 2
 #Meta(Bandera)
 
 meta_img = pygame.image.load("assets/imagenes/flag animation.png")
-meta_img = pygame.transform.scale(meta_img, (60,80))
+meta_img = pygame.transform.scale(meta_img, (80,80))
 meta_rect = meta_img.get_rect()
 meta_rect.topleft = (700,500)
 
@@ -65,7 +65,7 @@ while True:
         elif enemigo_rect.y > personaje_rect.y:
             enemigo_rect.y -= enemigo_vel     
 
-        # 🔥 Evitar que el enemigo se meta encima del jugador
+        # Evitar que el enemigo se meta encima del jugador
         if enemigo_rect.colliderect(personaje_rect):
             # Separación en eje X
             if enemigo_rect.x < personaje_rect.x:
