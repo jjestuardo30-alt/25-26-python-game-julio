@@ -25,13 +25,30 @@ personaje_rect = personaje_img.get_rect()
 personaje_rect.topleft = (100, 100)
 velocidad = 2
 
-#Enemigos
+#ORCO (idle + walk reales)
 
-enemigo_img = pygame.image.load("assets/imagenes/Orc.png")
-enemigo_img = pygame.transform.scale(enemigo_img, (80,80))
+frames_orco_idle = []
+frames_orco_walk = []
+
+for i in range(7):
+    idle = pygame.image.load(f"assets/imagenes/IDLE_00{i}.png")
+    idle = pygame.transform.scale(idle, (80, 80))
+    frames_orco_idle.append(idle)
+
+    walk = pygame.image.load(f"assets/imagenes/WALK_00{i}.png")
+    walk = pygame.transform.scale(walk, (80, 80))
+    frames_orco_walk.append(walk)
+
+frame_orco = 0
+contador_orco = 0
+enemigo_img = frames_orco_idle[0]
 enemigo_rect = enemigo_img.get_rect()
-enemigo_rect.topleft = (700,50)
-enemigo_vel = 2
+enemigo_rect-topleft = (700, 50)
+    
+
+
+
+
 
 #Meta(Bandera)
 
