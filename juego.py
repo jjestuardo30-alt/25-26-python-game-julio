@@ -44,18 +44,16 @@ contador_orco = 0
 enemigo_img = frames_orco_idle[0]
 enemigo_rect = enemigo_img.get_rect()
 enemigo_rect-topleft = (700, 50)
-    
-
-
 
 
 
 #Meta(Bandera)
 
-meta_img = pygame.image.load("assets/imagenes/flag animation.png")
-meta_img = pygame.transform.scale(meta_img, (80,80))
+meta_img_base = pygame.image.load("assets/imagenes/flag animation.png")
+meta_img_base = pygame.transform.scale(meta_img, (80,80))
 meta_rect = meta_img.get_rect()
 meta_rect.topleft = (700,500)
+meta_tick = 0
 
 #PLATAFORMAS / provisionales
 
