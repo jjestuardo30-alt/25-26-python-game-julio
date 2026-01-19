@@ -84,29 +84,17 @@ while True:
 
         # Enemigo Atacando
 
-        if enemigo_rect.x < personaje_rect.x:
-            enemigo_rect.x += enemigo_vel
-        elif enemigo_rect.x > personaje_rect.x:
-            enemigo_rect.x -= enemigo_vel
+        # Movimiento suave del enemigo hacia el jugador
+        enemigo_rect.x += int((personaje_rect.x - enemigo_rect.x) * 0.02)
+        enemigo_rect.y += int((personaje_rect.y - enemigo_rect.y) * 0.02)  
 
-        if enemigo_rect.y < personaje_rect.y:
-            enemigo_rect.y += enemigo_vel
-        elif enemigo_rect.y > personaje_rect.y:
-            enemigo_rect.y -= enemigo_vel     
-
-        # Evitar que el enemigo se meta encima del jugador
+        # Separación suave si colisionan
         if enemigo_rect.colliderect(personaje_rect):
-            # Separación en eje X
-            if enemigo_rect.x < personaje_rect.x:
-                enemigo_rect.x -= enemigo_vel
-            else:
-                enemigo_rect.x += enemigo_vel
-
-            # Separación en eje Y
-            if enemigo_rect.y < personaje_rect.y:
-                enemigo_rect.y -= enemigo_vel
-            else:
-                enemigo_rect.y += enemigo_vel
+            dx = personaje_rect.centerx - enemigo_rect.centerx
+            dy = personaje_rect.centery - enemigo_rect.centery
+            enemigo_rect.x -= int(dx * 0.1)
+            enemigo_rect.y -= int(dy * 0.1) 
+        
         
         #Colision con plataforma
 
@@ -150,6 +138,8 @@ while True:
         pantalla.blit(trampa_surface, trampa_rect)    
 
     pantalla.blit(enemigo_img, enemigo_rect)
+
+    
     pantalla.blit(personaje_img, personaje_rect)
 
     
