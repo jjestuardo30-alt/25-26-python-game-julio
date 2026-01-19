@@ -127,10 +127,20 @@ while True:
    #DIBUJADO
     pantalla.fill(FONDO)
 
+    #Dibujar plataformas
 
-    pantalla.blit(personaje_img, personaje_rect)
+    for plataformas_rect in plataformas:
+        pantalla.blit(plataforma_surface, plataformas_rect)
+
+    #Dibujar trampas
+
+    for trampa_rect in trampas:
+        pantalla.blit(trampa_surface, trampa_rect)    
 
     pantalla.blit(enemigo_img, enemigo_rect)
+    pantalla.blit(personaje_img, personaje_rect)
+
+    
     
 
     pantalla.blit(meta_img, meta_rect)
