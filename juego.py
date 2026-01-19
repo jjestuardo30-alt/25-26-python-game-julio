@@ -69,7 +69,7 @@ meta_img_base = pygame.transform.scale(meta_img_base, (80,80))
 
 meta_img = meta_img_base
 meta_rect = meta_img.get_rect()
-meta_rect.topleft = (700,500)
+meta_rect.topleft = (2000, 500)
 meta_tick = 0
 
 #PLATAFORMAS / provisionales
@@ -96,7 +96,6 @@ trampas = [
 
 estado = "jugando"
 
-##IMPLENTADO##
 
 cam_x = 0 #Camara horizontal
 
@@ -204,11 +203,14 @@ while True:
         #COlision con meta (Victoria)
 
         if personaje_rect.colliderect(meta_rect):
-            estado = "Victoria"
+            estado = "victoria"
             sonido_victoria.play()        
 
         print("Tamaño personaje:", personaje_img.get_size())
         print("Posición personaje:", personaje_rect.x, personaje_rect.y)       
+        
+        # Actualizar cámara
+        cam_x = max(0, personaje_rect.x - ANCHO // 2)
 
    
    #DIBUJADO
@@ -218,26 +220,34 @@ while True:
     else:
         pantalla.fill(FONDO_COLOR) 
 
-    #Dibujar plataformas
+    #Dibujar plataformas con scrolling
 
     for plataformas_rect in plataformas:
-        pantalla.blit(plataforma_surface, plataformas_rect)
+        pantalla.blit(plataforma_surface, (plataformas_rect.x - cam_x, plataformas_rect.y))
 
-    #Dibujar trampas
-   
 
+    # Dibujar trampas con scrolling
     for trampa_rect in trampas:
-        pantalla.blit(trampa_surface, trampa_rect)    
+        pantalla.blit(trampa_surface, (trampa_rect.x - cam_x, trampa_rect.y))    
 
-    pantalla.blit(enemigo_img, enemigo_rect)
+    # Dibujar orco y personaje con scrolling
+    pantalla.blit(enemigo_img, (enemigo_rect.x - cam_x, enemigo_rect.y))
+    pantalla.blit(personaje_img, (personaje_rect.x - cam_x, personaje_rect.y))    
+
+    # Dibujar meta con scrolling
+    pantalla.blit(meta_img, (meta_rect.x - cam_x, meta_rect.y))
 
     
-    pantalla.blit(personaje_img, personaje_rect)
+    # Pantalla de victoria
+    if estado == "victoria":
+        texto = fuente.render("VICTORY!", True, (0, 255, 0))
+        pantalla.blit(texto, (ANCHO//2 - 150, ALTO//2 - 50))
 
-    
-    
+    # Pantalla de game over
+    if estado == "gameover":
+        texto = fuente.render("GAME OVER", True, (255, 0, 0))
+        pantalla.blit(texto, (ANCHO//2 - 180, ALTO//2 - 50))
 
-    pantalla.blit(meta_img, meta_rect)
 
 
 
